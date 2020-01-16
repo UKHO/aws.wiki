@@ -41,8 +41,6 @@ aws s3api list-buckets --query "Owner.ID"
 3. Click on the name of the destination bucket
 4. Click on the '`Permissions`' tab
 5. Click on the '`Access Control List`' button
-6. Under the first table '`Access for bucket owner`' copy the Canonical ID (this is the *Canonical ID* for the 
-*destination account*, you'll need this when you copy the objects)
 7. Under the `Access for other AWS accounts` section, click the `+ Add account` button
 8. Enter the *Canonical ID* of the *Source account*
 9. Tick at least the `List objects` and `Write objects` check boxes
@@ -57,7 +55,7 @@ Using a profile/credentials for the *source account*:
 
 ```shell script
 aws s3 cp --recursive s3://example-source-bucket/ s3://example-destination-bucket/ \
-  --grants full=id=${DESTINATION_ACCOUNT_CANONICAL_ID}
+  --acl bucket-owner-full-control
 ```
 
 Where
@@ -66,6 +64,6 @@ Where
 Obviously this command can be shortened if you want to only copy a single object or specified key prefix, but this 
 command copies all objects from the source bucket into the destination bucket.
 
-The `--grants` flag provides the *destination account* full access to all the objects by setting the *ACL* for the objects to full. This can be modified
+The `--acl` flag provides the *destination account* full access to all the objects by setting the *ACL* for the objects to full. This can be modified
 to `read` if the *destination account* should only be able to read the files. In this case it might be better to modify the 
 bucket in the source account and grant read-only permissions to the *destination account*.
