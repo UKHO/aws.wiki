@@ -58,9 +58,6 @@ aws s3 cp --recursive s3://example-source-bucket/ s3://example-destination-bucke
   --acl bucket-owner-full-control
 ```
 
-Where
-**`${DESTINATION_ACCOUNT_CANONICAL_ID}`** is the *Canonical ID* for the *Destination account*
-
 Obviously this command can be shortened if you want to only copy a single object or specified key prefix, but this 
 command copies all objects from the source bucket into the destination bucket.
 
